@@ -16,7 +16,7 @@ void counterOne() {
 	for (int i = 0; i < 21; i++) {
 		cout << "Counter One: " << i <<endl;
 
-		if (i == 20 ) {
+		if (i == 20 ) { // to make sure counter 2 stars when it hits 20
 
 			{
 				lock_guard<mutex> lock(mut); // locking before switching
@@ -42,14 +42,25 @@ void counterTwo() {
 
 
 int main () {
-	// thread that calls counterOne
-	thread first (counterOne);
 
-	// thread that calls counterTwo
-	thread second (counterTwo);
+	try {
+		// thread that calls counterOne
+		thread first (counterOne);
+		// thread that calls counterTwo
+		thread second (counterTwo);
 
-	first.join();
-	second.join();
+		first.join();
+		second.join();
+
+		if (!good) {
+
+			throw 67;
+		}
+	}
+	catch (int errorCode) {
+		cout <<"something went wrong: " << errorCode << endl;
+
+	}
 
 	cout << "All counting complete" << endl;
 }
