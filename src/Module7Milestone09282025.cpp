@@ -15,13 +15,14 @@ void counterOne() {
 
 	for (int i = 0; i < 21; i++) {
 		cout << "Counter One: " << i <<endl;
-	{
-
 	}
+
+	{
 		lock_guard<mutex> lock(mut); // locking before switching
 		good = true;
 	}
 	cv.notify_one(); // telling counter 2 its done
+	cout << "Thread One finished." << endl;
 }
 
 
@@ -34,19 +35,20 @@ void counterTwo() {
 		cout << "Counter Two: " << i << endl;
 
 	}
+	cout << "Thread Two finished." << endl;
 }
 
 
 int main () {
 	// thread that calls counterOne
-	std::thread first (counterOne);
-	cout << "Thread One finished." << endl;
+	thread first (counterOne);
 
 	// thread that calls counterTwo
-	std::thread second (counterTwo);
-	cout << "Thread Two finished." << endl;
+	thread second (counterTwo);
 
 	first.join();
 	second.join();
+
+	cout << "All counting complete" << endl;
 }
 
