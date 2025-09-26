@@ -15,16 +15,18 @@ void counterOne() {
 
 	for (int i = 0; i < 21; i++) {
 		cout << "Counter One: " << i <<endl;
-	}
 
-	{
-		lock_guard<mutex> lock(mut); // locking before switching
-		good = true;
+		if (i == 20 ) {
+
+			{
+				lock_guard<mutex> lock(mut); // locking before switching
+				good = true;
+			}
+			cv.notify_one(); // telling counter 2 its done
+		}
 	}
-	cv.notify_one(); // telling counter 2 its done
 	cout << "Thread One finished." << endl;
 }
-
 
 // function for counter 2
 void counterTwo() {
