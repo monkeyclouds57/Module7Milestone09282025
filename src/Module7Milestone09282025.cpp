@@ -13,23 +13,29 @@ bool good = false; // connection
 // function for counter 1
 void counterOne() {
 
-	try {
-		for (int i = 0; i < 21; i++) {
-			cout << "Counter One: " << i <<endl;
-			good = true;
-		} catch (...) {
+	for (int i = 0; i < 21; i++) {
+		cout << "Counter One: " << i <<endl;
+	{
 
-		}
 	}
+		lock_guard<mutex> lock(mut); // locking before switching
+		good = true;
+	}
+	cv.notify_one(); // telling counter 2 its done
 }
+
 
 // function for counter 2
 void counterTwo() {
+	unique_lock<mutex> lock(mut); // locking so it doenst start
+	cv.wait(lock, [] { return good; });
+
 	for (int i = 20; i > -1; i--) {
 		cout << "Counter Two: " << i << endl;
 
 	}
 }
+
 
 int main () {
 	// thread that calls counterOne
